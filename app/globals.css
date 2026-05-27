@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper:  #faf6ec;   /* card cream */
+  --bone:   #ebe7dc;
+  --ink:    #1b1a17;
+  --sage:   #d1e0c8;   /* outer page green */
+  --lemon:  #f0e6a6;
+  --peach:  #f4cfb6;
+  --sky:    #c9d8e5;
+  --rose:   #efb7b1;
+}
+
+html, body {
+  background: var(--sage);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: #1b1a17; color: #faf6ec; }
+
+.hairline { border-color: rgba(27, 26, 23, 0.85); }
+
+.marquee-track       { animation: marquee 35s linear infinite; }
+.marquee-track-slow  { animation: marquee 70s linear infinite; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Checker pattern — clean 2x2 squares using a conic-gradient tile. */
+.checker {
+  --c1: #d04a2a;
+  --c2: #faf6ec;
+  background:
+    conic-gradient(var(--c1) 25%, var(--c2) 0 50%, var(--c1) 0 75%, var(--c2) 0)
+    0 0 / 22px 22px;
+}
+.checker.pink   { --c1: #e89aa8; }
+.checker.lemon  { --c1: #d2c45e; }
+.checker.sky    { --c1: #8aa9c7; }
+.checker.ink    { --c1: #1b1a17; }
+
+/* slow spin for the rotated sticker */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 22s linear infinite; }
